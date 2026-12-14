@@ -225,16 +225,4 @@ python experiments/m6_full_benchmark.py
 
 ---
 
-## Legacy JAX Prototype & Roadmap
 
-- **Legacy JAX Implementation:** The original prototype (`data.py`, `models.py`, `train_jepa.py`, `baselines.py`, `evaluate.py`, `run_experiments.py`, `demo.py`, `README.md`) is preserved verbatim in [`legacy/`](legacy/).
-- **Completed Milestones:**
-  - **Milestone 1:** Research specification, architecture design, legacy audit & preservation, configs, reproducibility, checkpointing
-  - **Milestone 2:** Multi-world data pipeline, real ingestion, group/temporal splits, train-only preprocessing
-  - **Milestone 3:** PyTorch JEPA encoders, predictors, probabilistic heads, VICReg/SIGReg, probe diagnostics
-  - **Milestone 4:** Quality/ranking heads, decomposed uncertainty, split conformal & failure risk calibration
-  - **Milestone 5:** Zero-shot, unsupervised, and few-shot unseen-LLM onboarding
-  - **Milestone 6:** 13-router benchmark, distribution shifts, bootstrap CIs & paired hypothesis tests
-- **Upcoming Milestones:**
-  - **Milestone 7:** FastAPI inference service, Python client, production policy & rate-limit enforcement
-  - **Milestone 8:** Final research report (`docs/RESULTS.md`) and release verification
