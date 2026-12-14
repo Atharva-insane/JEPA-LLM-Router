@@ -159,7 +159,7 @@ Implemented in [`src/jepa_router/onboarding/adapters.py`](src/jepa_router/onboar
 
 ---
 
-## Experimental Results Summary (Milestones 1–6)
+## Experimental Results Summary
 
 All experiments are reproducible via `experiments/` and persisted in `artifacts/`:
 
