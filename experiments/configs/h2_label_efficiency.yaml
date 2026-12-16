@@ -1,0 +1,27 @@
+experiment_name: h2_low_label_efficiency
+hypothesis: >
+  H2: Self-supervised Stage-1 JEPA pretraining reduces the number of Stage-2 quality labels
+  required relative to supervised routers at tight label budgets (k=40 labeled queries).
+dataset_world: balanced_general
+n_queries: 360
+seeds: [0, 1, 2]
+split_strategy: group
+label_budget: 40
+methods:
+  - jepa
+  - supervised_same_arch
+  - supervised_mlp
+  - frozen_ridge
+  - knn
+jepa_config:
+  jepa:
+    predictor_type: film
+    probabilistic_mode: gaussian
+pretrain_epochs: 10
+stage2_steps: 220
+reference_method: jepa
+correction_method: holm
+confirmatory: false
+output_dir: experiments/runs
+save_raw_predictions: true
+save_checkpoints: false

@@ -1,0 +1,39 @@
+experiment_name: baseline_balanced_iid
+hypothesis: >
+  Evaluate full JEPA Router against classical and supervised baselines under strictly
+  pre-invocation cost/latency priors on the balanced_general world (IID splits).
+dataset_world: balanced_general
+n_queries: 360
+seeds: [0, 1, 2]
+split_strategy: group
+pretrain_regime: iid
+eval_regime: iid
+methods:
+  - oracle
+  - jepa
+  - latent_regression
+  - supervised_same_arch
+  - supervised_transformer
+  - frozen_ridge
+  - xgboost
+  - cheapest
+  - strongest
+  - random
+jepa_config:
+  encoder:
+    model_repr_type: hybrid
+  jepa:
+    predictor_type: film
+    probabilistic_mode: gaussian
+  loss:
+    regularizer: vicreg
+    prediction_loss: mse
+pretrain_epochs: 10
+stage2_steps: 220
+batch_size: 64
+reference_method: jepa
+correction_method: holm
+confirmatory: true
+output_dir: experiments/runs
+save_raw_predictions: true
+save_checkpoints: true

@@ -120,23 +120,35 @@ class JEPARouterModel(nn.Module):
             model_emb_dim=backbone.model_emb_dim,
         )
 
-    def forward_quality_members(
+    def _predict_from_context(
         self,
-        query_emb: torch.Tensor,
+        sx: torch.Tensor,
         model_idx: torch.Tensor,
-        query_meta: torch.Tensor | None = None,
     ) -> dict[str, torch.Tensor]:
-        """Predict quality across all ensemble members strictly from pre-invocation inputs."""
-        sx = self.backbone.encode_context(query_emb, query_meta=query_meta)
-        em = self.backbone.model_encoder(model_idx)
+        """Predict quality across all ensemble members given pre-encoded context sx."""
+        em = self.backbone.encode_model(model_idx)
 
-        # If backbone predictor itself is an ensemble, pair members 1-to-1; else share sy_hat
         if hasattr(self.backbone.predictor, "forward_members"):
             lat_members = self.backbone.predictor.forward_members(sx, em)
-            pred_lat = self.backbone.predictor(sx, em)
+            means_stack = torch.stack([o.mean for o in lat_members], dim=0)
+            alea_stack = torch.stack([o.aleatoric_var for o in lat_members], dim=0)
+            sy_mean = means_stack.mean(dim=0)
+            lat_alea_vec = alea_stack.mean(dim=0)
+            lat_epi_vec = (
+                means_stack.var(dim=0, unbiased=False)
+                if len(lat_members) > 1
+                else torch.zeros_like(sy_mean)
+            )
         else:
-            pred_lat = self.backbone.predictor(sx, em)
+            pred_lat = self.backbone.predict(sx, em)
             lat_members = [pred_lat]
+            sy_mean = pred_lat.mean
+            lat_alea_vec = pred_lat.aleatoric_var
+            lat_epi_vec = (
+                pred_lat.epistemic_var
+                if pred_lat.epistemic_var is not None
+                else torch.zeros_like(sy_mean)
+            )
 
         probs_list: list[torch.Tensor] = []
         logits_list: list[torch.Tensor] = []
@@ -148,29 +160,37 @@ class JEPARouterModel(nn.Module):
             probs_list.append(torch.sigmoid(logit))
             vars_list.append(q_var)
 
-        probs = torch.stack(probs_list, dim=0)    # (E, B)
-        logits = torch.stack(logits_list, dim=0)  # (E, B)
-        q_vars = torch.stack(vars_list, dim=0)    # (E, B)
+        probs = torch.stack(probs_list, dim=0)
+        logits = torch.stack(logits_list, dim=0)
+        q_vars = torch.stack(vars_list, dim=0)
         cost_usd, latency_ms = self.cost_latency_head(sx, em)
 
         return {
             "sx": sx,
             "em": em,
-            "sy_hat": pred_lat.mean,
+            "sy_hat": sy_mean,
             "logits_members": logits,
             "probs_members": probs,
             "quality_mean": probs.mean(dim=0),
             "quality_alea_var": q_vars.mean(dim=0),
-            "quality_epi_var": probs.var(dim=0, unbiased=False) if len(self.quality_heads) > 1 else torch.zeros_like(probs[0]),
-            "latent_alea_var": pred_lat.aleatoric_var.mean(dim=-1),
-            "latent_epi_var": (
-                pred_lat.epistemic_var.mean(dim=-1)
-                if pred_lat.epistemic_var is not None
-                else torch.zeros_like(probs[0])
+            "quality_epi_var": (
+                probs.var(dim=0, unbiased=False) if len(self.quality_heads) > 1 else torch.zeros_like(probs[0])
             ),
+            "latent_alea_var": lat_alea_vec.mean(dim=-1),
+            "latent_epi_var": lat_epi_vec.mean(dim=-1),
             "pred_cost_usd": cost_usd,
             "pred_latency_ms": latency_ms,
         }
+
+    def forward_quality_members(
+        self,
+        query_emb: torch.Tensor,
+        model_idx: torch.Tensor,
+        query_meta: torch.Tensor | None = None,
+    ) -> dict[str, torch.Tensor]:
+        """Predict quality across all ensemble members strictly from pre-invocation inputs."""
+        sx = self.backbone.encode_context(query_emb, query_meta=query_meta)
+        return self._predict_from_context(sx, model_idx)
 
     @torch.no_grad()
     def predict_all_models(
@@ -203,12 +223,12 @@ class JEPARouterModel(nn.Module):
         lat_ms = np.zeros((n_q, n_m), dtype=np.float32)
         sy_all = np.zeros((n_q, n_m, self.backbone.latent_dim), dtype=np.float32)
 
-        sx_arr: np.ndarray | None = None
+        # Encode context once per query batch rather than M times
+        sx = self.backbone.encode_context(q_t, query_meta=meta_t)
+        sx_arr = sx.cpu().numpy().astype(np.float32)
         for col, m_id in enumerate(mids):
             m_t = torch.full((n_q,), m_id, dtype=torch.long, device=torch_device)
-            out = self.forward_quality_members(q_t, m_t, query_meta=meta_t)
-            if sx_arr is None:
-                sx_arr = out["sx"].cpu().numpy().astype(np.float32)
+            out = self._predict_from_context(sx, m_t)
             q_mean[:, col] = out["quality_mean"].cpu().numpy()
             q_alea[:, col] = out["quality_alea_var"].cpu().numpy()
             q_epi[:, col] = out["quality_epi_var"].cpu().numpy()
@@ -218,7 +238,6 @@ class JEPARouterModel(nn.Module):
             lat_ms[:, col] = out["pred_latency_ms"].cpu().numpy()
             sy_all[:, col, :] = out["sy_hat"].cpu().numpy()
 
-        assert sx_arr is not None
         return RouterPredictionBatch(
             quality_mean=q_mean,
             quality_alea_var=q_alea,

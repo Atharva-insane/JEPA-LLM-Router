@@ -1,0 +1,45 @@
+{
+  "experiment_name": "balanced_general__temporal_split",
+  "hypothesis": "Compare IID vs temporal, task-category, difficulty, version, OOD-category, and cost-regime shifts.\n",
+  "dataset_world": "balanced_general",
+  "n_queries": 320,
+  "eval_n_queries": 180,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "split_strategy": "temporal",
+  "pretrain_regime": "iid",
+  "eval_regime": "iid",
+  "methods": [
+    "jepa",
+    "frozen_ridge",
+    "supervised_transformer",
+    "supervised_same_arch",
+    "latent_regression",
+    "strongest",
+    "cheapest"
+  ],
+  "jepa_config": {
+    "jepa": {
+      "predictor_type": "film",
+      "probabilistic_mode": "gaussian"
+    }
+  },
+  "pretrain_epochs": 10,
+  "stage2_steps": 200,
+  "batch_size": 64,
+  "label_budget": null,
+  "cost_budget_points_usd": [
+    0.0005,
+    0.0015
+  ],
+  "reference_method": "jepa",
+  "correction_method": "holm",
+  "confirmatory": true,
+  "output_dir": "C:\\Users\\hp\\Desktop\\JEPA\\benchmarks\\results\\generalization\\runs",
+  "save_raw_predictions": true,
+  "save_checkpoints": false,
+  "metadata": {}
+}

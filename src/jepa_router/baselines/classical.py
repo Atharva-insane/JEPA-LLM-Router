@@ -40,16 +40,7 @@ def _combine_features(query_emb: np.ndarray, query_meta: np.ndarray | None) -> n
 
 
 def _matrix_meta(dataset: RoutingDataset, qids: np.ndarray) -> np.ndarray | None:
-    if not dataset.records or "pre_invocation_features" not in dataset.records[0].metadata:
-        return None
-    by_q = {
-        r.query_id: r.metadata["pre_invocation_features"]
-        for r in dataset.records
-        if "pre_invocation_features" in r.metadata
-    }
-    if len(by_q) != len(qids):
-        return None
-    return np.stack([by_q[str(q)] for q in qids], axis=0).astype(np.float32)
+    return dataset.query_meta_matrix(qids)
 
 
 class RandomRouter(BaseRouterBaseline):

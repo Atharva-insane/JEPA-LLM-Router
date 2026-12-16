@@ -7,108 +7,9 @@ from typing import Any, Iterable
 
 import numpy as np
 
+from jepa_router.registry.model_registry import ModelRegistry
+from jepa_router.registry.model_spec import ModelSpec
 from jepa_router.utils.reproducibility import compute_fingerprint
-
-
-@dataclass(frozen=True)
-class ModelSpec:
-    """Metadata, economic pricing, and operational profile for a candidate LLM."""
-
-    model_id: str
-    model_version: str = "v1"
-    family: str = "generic"
-    param_billions: float = 8.0
-    context_window: int = 8192
-    input_cost_per_1m_usd: float = 0.20
-    output_cost_per_1m_usd: float = 0.60
-    base_latency_ms: float = 120.0
-    ms_per_output_token: float = 8.0
-    rate_limit_rpm: int = 1000
-    available: bool = True
-    is_seen_in_pretrain: bool = True
-    tags: tuple[str, ...] = ()
-
-    def compute_cost_usd(self, input_tokens: int, output_tokens: int) -> float:
-        """Compute exact inference cost in USD from token counts and pricing."""
-        return (
-            (max(0, input_tokens) / 1_000_000.0) * self.input_cost_per_1m_usd
-            + (max(0, output_tokens) / 1_000_000.0) * self.output_cost_per_1m_usd
-        )
-
-    def metadata_vector(self) -> np.ndarray:
-        """Return a fixed numeric metadata feature vector available before invocation."""
-        return np.array(
-            [
-                np.log1p(max(0.0, self.param_billions)),
-                np.log1p(max(0.0, float(self.context_window))),
-                np.log1p(max(0.0, self.input_cost_per_1m_usd)),
-                np.log1p(max(0.0, self.output_cost_per_1m_usd)),
-                np.log1p(max(0.0, self.base_latency_ms)),
-                np.log1p(max(0.0, self.ms_per_output_token)),
-                np.log1p(max(0, self.rate_limit_rpm)),
-                1.0 if self.available else 0.0,
-            ],
-            dtype=np.float32,
-        )
-
-    def to_dict(self) -> dict[str, Any]:
-        return {
-            "model_id": self.model_id,
-            "model_version": self.model_version,
-            "family": self.family,
-            "param_billions": self.param_billions,
-            "context_window": self.context_window,
-            "input_cost_per_1m_usd": self.input_cost_per_1m_usd,
-            "output_cost_per_1m_usd": self.output_cost_per_1m_usd,
-            "base_latency_ms": self.base_latency_ms,
-            "ms_per_output_token": self.ms_per_output_token,
-            "rate_limit_rpm": self.rate_limit_rpm,
-            "available": self.available,
-            "is_seen_in_pretrain": self.is_seen_in_pretrain,
-            "tags": list(self.tags),
-        }
-
-
-class ModelRegistry:
-    """Ordered registry of candidate LLMs and their pricing/metadata profiles."""
-
-    def __init__(self, specs: Iterable[ModelSpec] = ()) -> None:
-        self._specs: dict[str, ModelSpec] = {}
-        for spec in specs:
-            self.register(spec)
-
-    def register(self, spec: ModelSpec) -> None:
-        self._specs[spec.model_id] = spec
-
-    def get(self, model_id: str) -> ModelSpec:
-        if model_id not in self._specs:
-            raise KeyError(f"Unknown model_id {model_id!r}")
-        return self._specs[model_id]
-
-    def __contains__(self, model_id: str) -> bool:
-        return model_id in self._specs
-
-    def __len__(self) -> int:
-        return len(self._specs)
-
-    @property
-    def model_ids(self) -> list[str]:
-        return list(self._specs.keys())
-
-    @property
-    def seen_model_ids(self) -> list[str]:
-        return [mid for mid, sp in self._specs.items() if sp.is_seen_in_pretrain]
-
-    @property
-    def unseen_model_ids(self) -> list[str]:
-        return [mid for mid, sp in self._specs.items() if not sp.is_seen_in_pretrain]
-
-    def index_of(self, model_id: str) -> int:
-        return self.model_ids.index(model_id)
-
-    def metadata_matrix(self, model_ids: Iterable[str] | None = None) -> np.ndarray:
-        ids = list(model_ids) if model_ids is not None else self.model_ids
-        return np.stack([self.get(mid).metadata_vector() for mid in ids], axis=0)
 
 
 @dataclass
@@ -315,7 +216,24 @@ class RoutingDataset:
             out["query_emb"] = q_emb
         if r_emb is not None:
             out["response_emb"] = r_emb
+        q_meta = self.query_meta_matrix(qids)
+        if q_meta is not None:
+            out["query_meta"] = q_meta
         return out
+
+    def query_meta_matrix(self, qids: Iterable[str] | None = None) -> np.ndarray | None:
+        """Return query-aligned pre-invocation feature matrix when present."""
+        target_qids = list(qids) if qids is not None else self.unique_query_ids()
+        if not self.records or "pre_invocation_features" not in self.records[0].metadata:
+            return None
+        by_q = {
+            r.query_id: r.metadata["pre_invocation_features"]
+            for r in self.records
+            if "pre_invocation_features" in r.metadata
+        }
+        if len(by_q) < len(target_qids):
+            return None
+        return np.stack([by_q[str(q)] for q in target_qids], axis=0).astype(np.float32)
 
 
 @dataclass

@@ -1,0 +1,2069 @@
+{
+  "suite": "calibration",
+  "config": {
+    "suite": "calibration",
+    "experiment_name": "uncertainty_calibration",
+    "hypothesis": "Compare deterministic, Gaussian, and Ensemble JEPA uncertainty calibration, conformal coverage, failure detection, OOD separation, and whether risk-aware LCB utility improves routing outcomes.\n",
+    "worlds": [
+      "balanced_general",
+      "specialist_ecosystem"
+    ],
+    "n_queries": 320,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "pretrain_epochs": 10,
+    "stage2_steps": 200,
+    "batch_size": 64,
+    "variants": [
+      "jepa_det",
+      "jepa_gaussian",
+      "jepa_ensemble"
+    ],
+    "eval_regimes": [
+      "iid",
+      "task_shift",
+      "ood_shift"
+    ],
+    "conformal_alpha": 0.1,
+    "failure_threshold": 0.15,
+    "risk_weights": [
+      0.0,
+      0.25,
+      0.75,
+      1.5
+    ],
+    "output_dir": "benchmarks/results/calibration"
+  },
+  "git_revision": "4b72287",
+  "rows": [
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "ece": 0.02811271910286451,
+      "brier": 0.03787493477421257,
+      "nll": 1.2600560188293457,
+      "conformal_coverage": 0.9791666666666666,
+      "conformal_width": 0.7160494450945407,
+      "aurc_total_std": 0.09399476359251746,
+      "aurc_latent_var": 0.14037081122207543,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "task_shift",
+      "ece": 0.056912826860298124,
+      "brier": 0.03517524772379166,
+      "nll": 3.2730491161346436,
+      "conformal_coverage": 0.9734375,
+      "conformal_width": 0.65829546416644,
+      "aurc_total_std": 0.0841402374285194,
+      "aurc_latent_var": 0.13517890634717536,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "ece": 0.1496151818475482,
+      "brier": 0.09113899242431353,
+      "nll": 13.991559028625488,
+      "conformal_coverage": 0.8734375,
+      "conformal_width": 0.617685230076313,
+      "aurc_total_std": 0.14295112466128823,
+      "aurc_latent_var": 0.21046798262655936,
+      "ood_auroc": 0.4949869791666667
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "ece": 0.036851306697523484,
+      "brier": 0.03058167493246024,
+      "nll": -0.19681744277477264,
+      "conformal_coverage": 0.8333333333333334,
+      "conformal_width": 0.41460864905578393,
+      "aurc_total_std": 0.08429373462238125,
+      "aurc_latent_var": 0.13752205355868127,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "task_shift",
+      "ece": 0.028059098219910115,
+      "brier": 0.02797687733845467,
+      "nll": -0.21085886657238007,
+      "conformal_coverage": 0.8640625,
+      "conformal_width": 0.40067208881955596,
+      "aurc_total_std": 0.08032093346712993,
+      "aurc_latent_var": 0.11931905125776998,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "ece": 0.1349591497437359,
+      "brier": 0.0769862478917305,
+      "nll": 0.11347533762454987,
+      "conformal_coverage": 0.684375,
+      "conformal_width": 0.3812207060167566,
+      "aurc_total_std": 0.1304873967128567,
+      "aurc_latent_var": 0.19788225665042578,
+      "ood_auroc": 0.46822916666666664
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "ece": 0.04093976099041656,
+      "brier": 0.02414609122109712,
+      "nll": -0.06988539546728134,
+      "conformal_coverage": 0.9322916666666666,
+      "conformal_width": 0.4917979473248124,
+      "aurc_total_std": 0.07376632129145773,
+      "aurc_latent_var": 0.11449443186692883,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "task_shift",
+      "ece": 0.03466583607505522,
+      "brier": 0.025856220410227275,
+      "nll": -0.06214239075779915,
+      "conformal_coverage": 0.925,
+      "conformal_width": 0.4763136733788997,
+      "aurc_total_std": 0.07619580313676394,
+      "aurc_latent_var": 0.12274035195836239,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "ece": 0.1377156720893254,
+      "brier": 0.08059967116779157,
+      "nll": 0.16612142324447632,
+      "conformal_coverage": 0.7296875,
+      "conformal_width": 0.4399551996961236,
+      "aurc_total_std": 0.13995640909859192,
+      "aurc_latent_var": 0.1928041224704385,
+      "ood_auroc": 0.5274739583333334
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "ece": 0.062032334632628285,
+      "brier": 0.033810354155095514,
+      "nll": 0.7302204966545105,
+      "conformal_coverage": 0.9166666666666666,
+      "conformal_width": 0.5491811183746904,
+      "aurc_total_std": 0.09681019567834338,
+      "aurc_latent_var": 0.1558415379630196,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "task_shift",
+      "ece": 0.035846536017197644,
+      "brier": 0.03490220296814918,
+      "nll": 0.4916793704032898,
+      "conformal_coverage": 0.9046875,
+      "conformal_width": 0.5411435226676986,
+      "aurc_total_std": 0.087943797974629,
+      "aurc_latent_var": 0.13975013475720705,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "ece": 0.07933024135345478,
+      "brier": 0.07353208247204368,
+      "nll": 9.857446670532227,
+      "conformal_coverage": 0.7984375,
+      "conformal_width": 0.5116862129187212,
+      "aurc_total_std": 0.14474401732244163,
+      "aurc_latent_var": 0.19343923697361498,
+      "ood_auroc": 0.5069010416666666
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "ece": 0.0641857851005625,
+      "brier": 0.03700911950370356,
+      "nll": -0.15077424049377441,
+      "conformal_coverage": 0.9583333333333334,
+      "conformal_width": 0.63107119842122,
+      "aurc_total_std": 0.10182304684183363,
+      "aurc_latent_var": 0.1393880149562203,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "task_shift",
+      "ece": 0.021809367755486177,
+      "brier": 0.028848426163304887,
+      "nll": -0.20841927826404572,
+      "conformal_coverage": 0.9734375,
+      "conformal_width": 0.6277242811396718,
+      "aurc_total_std": 0.08853038535792798,
+      "aurc_latent_var": 0.13999638503787523,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "ece": 0.07044938069084314,
+      "brier": 0.0692527260109353,
+      "nll": 0.07060595601797104,
+      "conformal_coverage": 0.8828125,
+      "conformal_width": 0.6158845493104309,
+      "aurc_total_std": 0.14194831455112455,
+      "aurc_latent_var": 0.18206912490462238,
+      "ood_auroc": 0.7855468750000001
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "ece": 0.04770649966667406,
+      "brier": 0.02530103162205093,
+      "nll": -0.04760007560253143,
+      "conformal_coverage": 0.96875,
+      "conformal_width": 0.5823746876170238,
+      "aurc_total_std": 0.1020929526172643,
+      "aurc_latent_var": 0.12398283295985901,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "task_shift",
+      "ece": 0.03738486081565496,
+      "brier": 0.029322579482869683,
+      "nll": -0.038209084421396255,
+      "conformal_coverage": 0.953125,
+      "conformal_width": 0.5805368183646351,
+      "aurc_total_std": 0.08955524995171138,
+      "aurc_latent_var": 0.12361646483781641,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "ece": 0.07346315407412474,
+      "brier": 0.06415125767647849,
+      "nll": 0.10327170044183731,
+      "conformal_coverage": 0.8421875,
+      "conformal_width": 0.5634992401115596,
+      "aurc_total_std": 0.1295679285954185,
+      "aurc_latent_var": 0.16011985852715727,
+      "ood_auroc": 0.44257812500000004
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "ece": 0.05705162316250306,
+      "brier": 0.04370534485201203,
+      "nll": 0.16152255237102509,
+      "conformal_coverage": 0.953125,
+      "conformal_width": 0.5665373034620037,
+      "aurc_total_std": 0.08240847030868309,
+      "aurc_latent_var": 0.1660413629226414,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "task_shift",
+      "ece": 0.04585922733676853,
+      "brier": 0.02952110919099134,
+      "nll": 0.5431012511253357,
+      "conformal_coverage": 0.9296875,
+      "conformal_width": 0.5442271697102115,
+      "aurc_total_std": 0.0828980330448255,
+      "aurc_latent_var": 0.135420662217069,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "ece": 0.1356951394557142,
+      "brier": 0.08341863615175252,
+      "nll": 19.23001480102539,
+      "conformal_coverage": 0.7578125,
+      "conformal_width": 0.4788304896093905,
+      "aurc_total_std": 0.15717913061436278,
+      "aurc_latent_var": 0.2040565679252683,
+      "ood_auroc": 0.37773437499999996
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "ece": 0.05222050176234916,
+      "brier": 0.0374820065311231,
+      "nll": -0.16321901977062225,
+      "conformal_coverage": 0.8958333333333334,
+      "conformal_width": 0.46841131973390776,
+      "aurc_total_std": 0.08380254703700146,
+      "aurc_latent_var": 0.11701260323640622,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "task_shift",
+      "ece": 0.030279992328723873,
+      "brier": 0.02765886715661211,
+      "nll": -0.22959618270397186,
+      "conformal_coverage": 0.9296875,
+      "conformal_width": 0.473130859201774,
+      "aurc_total_std": 0.07950982806380832,
+      "aurc_latent_var": 0.11668592383311219,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "ece": 0.13763685706776985,
+      "brier": 0.08103752585171815,
+      "nll": 0.14502741396427155,
+      "conformal_coverage": 0.746875,
+      "conformal_width": 0.4661457277368754,
+      "aurc_total_std": 0.13865580840542424,
+      "aurc_latent_var": 0.19089828383002633,
+      "ood_auroc": 0.3869791666666666
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "ece": 0.03045270093328632,
+      "brier": 0.033247240180733495,
+      "nll": -0.027908703312277794,
+      "conformal_coverage": 0.9322916666666666,
+      "conformal_width": 0.5558287490469714,
+      "aurc_total_std": 0.0824396913679087,
+      "aurc_latent_var": 0.1459264040093364,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "task_shift",
+      "ece": 0.01723132997431096,
+      "brier": 0.021039427676119292,
+      "nll": -0.07742737233638763,
+      "conformal_coverage": 0.975,
+      "conformal_width": 0.5562123291194438,
+      "aurc_total_std": 0.07157236433478734,
+      "aurc_latent_var": 0.1110073795335031,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "ece": 0.10650984950876251,
+      "brier": 0.07035207536800178,
+      "nll": 0.12840180099010468,
+      "conformal_coverage": 0.828125,
+      "conformal_width": 0.5473046895582229,
+      "aurc_total_std": 0.14620240915178262,
+      "aurc_latent_var": 0.19934732121520202,
+      "ood_auroc": 0.4744140625
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "ece": 0.04256545929335212,
+      "brier": 0.03138499059494017,
+      "nll": 0.6155115962028503,
+      "conformal_coverage": 0.9322916666666666,
+      "conformal_width": 0.5370296209584922,
+      "aurc_total_std": 0.07757778066690775,
+      "aurc_latent_var": 0.10756323325093962,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "task_shift",
+      "ece": 0.03513427172474619,
+      "brier": 0.027913948146891798,
+      "nll": 0.28450292348861694,
+      "conformal_coverage": 0.9484375,
+      "conformal_width": 0.5230563572840765,
+      "aurc_total_std": 0.07297426045260477,
+      "aurc_latent_var": 0.11863599487584757,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "ece": 0.13166466980883343,
+      "brier": 0.0980534636016284,
+      "nll": 19.707256317138672,
+      "conformal_coverage": 0.74375,
+      "conformal_width": 0.47656026707263666,
+      "aurc_total_std": 0.16609011938955712,
+      "aurc_latent_var": 0.22347311326485747,
+      "ood_auroc": 0.331640625
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "ece": 0.05046946269673451,
+      "brier": 0.03174553539647031,
+      "nll": -0.19702555239200592,
+      "conformal_coverage": 0.9270833333333334,
+      "conformal_width": 0.5011975397355855,
+      "aurc_total_std": 0.08273283011765908,
+      "aurc_latent_var": 0.11562274801014268,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "task_shift",
+      "ece": 0.04477668102954342,
+      "brier": 0.033076423516748,
+      "nll": -0.19441787898540497,
+      "conformal_coverage": 0.91875,
+      "conformal_width": 0.48370371288619934,
+      "aurc_total_std": 0.08442523274967562,
+      "aurc_latent_var": 0.12346114251191168,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "ece": 0.19748347040576847,
+      "brier": 0.1280127243559438,
+      "nll": 0.5212196707725525,
+      "conformal_coverage": 0.6875,
+      "conformal_width": 0.45533465007320045,
+      "aurc_total_std": 0.20663705206342814,
+      "aurc_latent_var": 0.27335919360183913,
+      "ood_auroc": 0.3438802083333333
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "ece": 0.036741808022876896,
+      "brier": 0.026182215311430845,
+      "nll": -0.054922278970479965,
+      "conformal_coverage": 0.9427083333333334,
+      "conformal_width": 0.47101816690216464,
+      "aurc_total_std": 0.08909668417550058,
+      "aurc_latent_var": 0.11035051694877342,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "task_shift",
+      "ece": 0.04511964153680309,
+      "brier": 0.02923943755146714,
+      "nll": -0.050074826925992966,
+      "conformal_coverage": 0.8921875,
+      "conformal_width": 0.45615026499144734,
+      "aurc_total_std": 0.07955217895720901,
+      "aurc_latent_var": 0.12066591923694844,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "ece": 0.12894350760461748,
+      "brier": 0.09726302670549705,
+      "nll": 0.25164422392845154,
+      "conformal_coverage": 0.7140625,
+      "conformal_width": 0.46120705027133224,
+      "aurc_total_std": 0.1658723899182048,
+      "aurc_latent_var": 0.23976243903615888,
+      "ood_auroc": 0.447265625
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "ece": 0.03495553178314974,
+      "brier": 0.02927047556876868,
+      "nll": -0.27976536750793457,
+      "conformal_coverage": 0.9322916666666666,
+      "conformal_width": 0.525720834111174,
+      "aurc_total_std": 0.07181556368676716,
+      "aurc_latent_var": 0.14603268396603344,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "task_shift",
+      "ece": 0.03390915278628199,
+      "brier": 0.03258320091212608,
+      "nll": -0.015698086470365524,
+      "conformal_coverage": 0.9328125,
+      "conformal_width": 0.49578519314527514,
+      "aurc_total_std": 0.07562590782098548,
+      "aurc_latent_var": 0.12948782582823376,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "ece": 0.14619034936331443,
+      "brier": 0.11476631623987292,
+      "nll": 24.590614318847656,
+      "conformal_coverage": 0.721875,
+      "conformal_width": 0.4966891579329967,
+      "aurc_total_std": 0.19228705764816334,
+      "aurc_latent_var": 0.24403567954193747,
+      "ood_auroc": 0.5134114583333333
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "ece": 0.060469351405724105,
+      "brier": 0.03793516771341063,
+      "nll": -0.1477680653333664,
+      "conformal_coverage": 0.9322916666666666,
+      "conformal_width": 0.577813673298806,
+      "aurc_total_std": 0.08989242335773706,
+      "aurc_latent_var": 0.12598137855537003,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "task_shift",
+      "ece": 0.04247358843772418,
+      "brier": 0.026797353710045192,
+      "nll": -0.229657843708992,
+      "conformal_coverage": 0.971875,
+      "conformal_width": 0.5651575505267828,
+      "aurc_total_std": 0.07778742376131961,
+      "aurc_latent_var": 0.12939899745040112,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "ece": 0.08767292464981438,
+      "brier": 0.09792689778299868,
+      "nll": 0.29666343331336975,
+      "conformal_coverage": 0.778125,
+      "conformal_width": 0.5552890882361681,
+      "aurc_total_std": 0.22152071923480485,
+      "aurc_latent_var": 0.2640192062503461,
+      "ood_auroc": 0.34127604166666664
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "ece": 0.025409311693996024,
+      "brier": 0.028993249325700594,
+      "nll": -0.04581776261329651,
+      "conformal_coverage": 0.9791666666666666,
+      "conformal_width": 0.6320309688647588,
+      "aurc_total_std": 0.08743822410173833,
+      "aurc_latent_var": 0.13641876813825426,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "task_shift",
+      "ece": 0.026648578214599185,
+      "brier": 0.025162328210111586,
+      "nll": -0.06638284027576447,
+      "conformal_coverage": 0.9875,
+      "conformal_width": 0.6214922277256847,
+      "aurc_total_std": 0.07506797885285685,
+      "aurc_latent_var": 0.12363948148213169,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "ece": 0.03459920735476769,
+      "brier": 0.07663280561159166,
+      "nll": 0.1630898416042328,
+      "conformal_coverage": 0.8625,
+      "conformal_width": 0.6595263699535281,
+      "aurc_total_std": 0.1651191816302612,
+      "aurc_latent_var": 0.21793244236414236,
+      "ood_auroc": 0.3770833333333333
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "ece": 0.05246433998642412,
+      "brier": 0.03197683150426941,
+      "nll": 0.4216509163379669,
+      "conformal_coverage": 0.9583333333333334,
+      "conformal_width": 0.5620438725066682,
+      "aurc_total_std": 0.08368511928975392,
+      "aurc_latent_var": 0.1428635716307238,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "task_shift",
+      "ece": 0.030697618753765688,
+      "brier": 0.024781101894671052,
+      "nll": 0.6769585609436035,
+      "conformal_coverage": 0.940625,
+      "conformal_width": 0.5103632456855849,
+      "aurc_total_std": 0.07297079359475098,
+      "aurc_latent_var": 0.10865299202823482,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "ece": 0.07356989999752842,
+      "brier": 0.08163843335140655,
+      "nll": 4.18848991394043,
+      "conformal_coverage": 0.871875,
+      "conformal_width": 0.6177568259765394,
+      "aurc_total_std": 0.14818761410050346,
+      "aurc_latent_var": 0.19748785142785902,
+      "ood_auroc": 0.4857421875
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "ece": 0.065666426019258,
+      "brier": 0.033713815704460005,
+      "nll": -0.1860317438840866,
+      "conformal_coverage": 0.9114583333333334,
+      "conformal_width": 0.49832821342473227,
+      "aurc_total_std": 0.08563455994668101,
+      "aurc_latent_var": 0.12394334739234629,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "task_shift",
+      "ece": 0.044355426770198374,
+      "brier": 0.02490552416521717,
+      "nll": -0.25394243001937866,
+      "conformal_coverage": 0.940625,
+      "conformal_width": 0.4783841200638562,
+      "aurc_total_std": 0.07207844061449106,
+      "aurc_latent_var": 0.11267207998637159,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "ece": 0.1276059366195113,
+      "brier": 0.11135833168051548,
+      "nll": 0.38954442739486694,
+      "conformal_coverage": 0.725,
+      "conformal_width": 0.4888476563617587,
+      "aurc_total_std": 0.2022469563452017,
+      "aurc_latent_var": 0.26847813382866337,
+      "ood_auroc": 0.44140625
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "ece": 0.05220562846564765,
+      "brier": 0.03866943287904743,
+      "nll": -0.00646565854549408,
+      "conformal_coverage": 0.921875,
+      "conformal_width": 0.5422198991291225,
+      "aurc_total_std": 0.09629677417613458,
+      "aurc_latent_var": 0.15733162245913,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "task_shift",
+      "ece": 0.016604392798763027,
+      "brier": 0.021913756646694208,
+      "nll": -0.08646154403686523,
+      "conformal_coverage": 0.96875,
+      "conformal_width": 0.5191799502819776,
+      "aurc_total_std": 0.07001847768945332,
+      "aurc_latent_var": 0.11386684643629688,
+      "ood_auroc": NaN
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "ece": 0.15062519718703699,
+      "brier": 0.10728611506563597,
+      "nll": 0.2880874276161194,
+      "conformal_coverage": 0.734375,
+      "conformal_width": 0.5115893146023154,
+      "aurc_total_std": 0.16757979245013846,
+      "aurc_latent_var": 0.2684442883735357,
+      "ood_auroc": 0.5152343749999999
+    }
+  ],
+  "reliability_diagrams": {
+    "jepa_det": {
+      "bin_confidence": [
+        0.05772204522509128,
+        0.15940157572428384,
+        0.24804721772670746,
+        0.35767021030187607,
+        0.44542086124420166,
+        0.5493875257670879,
+        0.6586889028549194,
+        0.7462782645225525,
+        0.848280057311058,
+        0.955410703420639
+      ],
+      "bin_accuracy": [
+        0.068236033199355,
+        0.2195592261850834,
+        0.21492735296487808,
+        0.34247989393770695,
+        0.44928466466565925,
+        0.6095913542740163,
+        0.6356494980198997,
+        0.7443992727994919,
+        0.8159971785816279,
+        0.9207661443948746
+      ],
+      "bin_counts": [
+        8,
+        6,
+        6,
+        4,
+        12,
+        16,
+        21,
+        25,
+        44,
+        50
+      ]
+    },
+    "jepa_gaussian": {
+      "bin_confidence": [
+        0.05165945179760456,
+        0.15966740676334926,
+        0.2699074987322092,
+        0.36092989444732665,
+        0.4491878012816111,
+        0.5539376627315175,
+        0.6402346007525921,
+        0.7497140187205691,
+        0.8568132780492306,
+        0.948649258663257
+      ],
+      "bin_accuracy": [
+        0.07120470143854618,
+        0.11112831453127521,
+        0.20904889609664679,
+        0.42360845059156416,
+        0.39808432075660677,
+        0.6573525633324276,
+        0.7150654187425971,
+        0.7585655441789916,
+        0.8360140454024076,
+        0.9357014410197735
+      ],
+      "bin_counts": [
+        6,
+        7,
+        8,
+        5,
+        15,
+        22,
+        16,
+        33,
+        32,
+        48
+      ]
+    },
+    "jepa_ensemble": {
+      "bin_confidence": [
+        0.06499541865196079,
+        0.164823637654384,
+        0.27367061376571655,
+        0.36384311119715373,
+        0.4371222257614136,
+        0.5684624036153157,
+        0.6484452798253014,
+        0.7484454174836477,
+        0.8609023292859396,
+        0.9612596593797207
+      ],
+      "bin_accuracy": [
+        0.04528270452283323,
+        0.1630758966008822,
+        0.2607669879992803,
+        0.23899708949805548,
+        0.4232000679923938,
+        0.7383522748947143,
+        0.7022537308789435,
+        0.7615503186980883,
+        0.8710213547403162,
+        0.9363751535614332
+      ],
+      "bin_counts": [
+        8,
+        6,
+        3,
+        15,
+        13,
+        15,
+        21,
+        30,
+        33,
+        48
+      ]
+    }
+  },
+  "risk_aware_routing": [
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.03449760749936104
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.03745221346616745
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.041233797247211136
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.049145727728803955
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.10799702256917953
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.0979667529463768
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.09052396565675735
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.08650795370340347
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.035234748696287475
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.03518388234078884
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.03508708936472734
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.03356126261254152
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.0934533750017484
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.09053002422054608
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.08935964355866115
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.08778093258539836
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.02846747326354186
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.029333303372065227
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.0289936326444149
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.03460325486958027
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.08353601271907489
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.0828771914045016
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.08022187650203705
+    },
+    {
+      "world": "balanced_general",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.07843000441789627
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.03156634606420994
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.03211350180208683
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.033980884278813996
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.036628482242425285
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.12033722549676895
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.11929818739493687
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.11732558409372966
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.1080394834280014
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.03355934595068296
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.03355934595068296
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.0329655526826779
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.027969852089881897
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.12423099825779597
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.12205056101083755
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.12074700494607289
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.12112973630428314
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.027558278913299244
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.028886063645283382
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.02943678634862105
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.030641144141554832
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.10701438039541245
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.10642586648464203
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.10692634930213292
+    },
+    {
+      "world": "balanced_general",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.10654352356990178
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.04686306044459343
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.04549283410112063
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.04618147139747938
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.05161962037285169
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.09863829116026561
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.0956460510691007
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.08871300766865413
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.08736501882473628
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.04549663638075193
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.04425835609436035
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.04693883036573728
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.04555433243513107
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.12031657497088115
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.1191218892733256
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.11911013474067052
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.11894489328066508
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.032864884162942566
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.03301185928285122
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.035736365243792534
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.038465686763326325
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.10027051468690236
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.09950833767652512
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.09844040125608444
+    },
+    {
+      "world": "balanced_general",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.09227319310108821
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.027559375390410423
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.0277008389433225
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.031284207478165627
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.040504173686107
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.17084611703952154
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.1709753399093946
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.1662134751677513
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.16250690321127573
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.041182774429519974
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.04025135189294815
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.04025135189294815
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.04828354964653651
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.19748404622077942
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.19856532911459604
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.19417108595371246
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.19610755145549774
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.02160627457002799
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.022478238369027775
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.023388979956507683
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.024684416751066845
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.16509252786636353
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.16032431771357855
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.15830212086439133
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 0,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.1530055950085322
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.026394811148444813
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.023673132061958313
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.026148075858751934
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.03231741301715374
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.24280375242233276
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.23536048829555511
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.22090713679790497
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.21448618173599243
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.0254212599247694
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.026405223955710728
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.025805894906322163
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.02851596288383007
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.20370430250962576
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.20332036912441254
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.20270241300264993
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.2084671457608541
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.036265904704729714
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.03698236495256424
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.038064404080311455
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.0424279992779096
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.1999667833248774
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.1970184495051702
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.19354711969693503
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 1,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.18691574533780417
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.02910798912247022
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.028806728621323902
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.03321999249358972
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.044456676890452705
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.14914419005314508
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.1428376535574595
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.14837712794542313
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_det",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.13530157506465912
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.035907832284768425
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.03645624468723933
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.038857082525889076
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.04260762222111225
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.18370446066061655
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.18371460835138956
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.18268562853336334
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_gaussian",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.18557453155517578
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.0,
+      "regret": 0.04145121015608311
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.25,
+      "regret": 0.04263535887002945
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 0.75,
+      "regret": 0.041841850926478706
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "iid",
+      "risk_weight": 1.5,
+      "regret": 0.044098554799954094
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.0,
+      "regret": 0.16174899290005365
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.25,
+      "regret": 0.15910104910532633
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 0.75,
+      "regret": 0.1619855761528015
+    },
+    {
+      "world": "specialist_ecosystem",
+      "seed": 2,
+      "variant": "jepa_ensemble",
+      "regime": "ood_shift",
+      "risk_weight": 1.5,
+      "regret": 0.1575090487798055
+    }
+  ]
+}

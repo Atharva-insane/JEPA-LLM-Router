@@ -1,0 +1,60 @@
+{
+  "experiment_name": "main_balanced_general",
+  "hypothesis": "Compare full JEPA Router against all classical, linear, supervised neural, and non-EMA baselines under strictly pre-invocation cost/latency priors across three independent synthetic worlds.\n",
+  "dataset_world": "balanced_general",
+  "n_queries": 320,
+  "eval_n_queries": null,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "split_strategy": "group",
+  "pretrain_regime": "iid",
+  "eval_regime": "iid",
+  "methods": [
+    "oracle",
+    "jepa",
+    "latent_regression",
+    "supervised_same_arch",
+    "supervised_transformer",
+    "supervised_mlp",
+    "frozen_ridge",
+    "xgboost",
+    "logistic",
+    "knn",
+    "rule_based",
+    "strongest",
+    "cheapest",
+    "random"
+  ],
+  "jepa_config": {
+    "encoder": {
+      "model_repr_type": "hybrid"
+    },
+    "jepa": {
+      "predictor_type": "film",
+      "probabilistic_mode": "ensemble",
+      "ensemble_size": 3
+    },
+    "loss": {
+      "regularizer": "vicreg",
+      "prediction_loss": "mse"
+    }
+  },
+  "pretrain_epochs": 10,
+  "stage2_steps": 200,
+  "batch_size": 64,
+  "label_budget": null,
+  "cost_budget_points_usd": [
+    0.0005,
+    0.0015
+  ],
+  "reference_method": "jepa",
+  "correction_method": "holm",
+  "confirmatory": true,
+  "output_dir": "C:\\Users\\hp\\Desktop\\JEPA\\benchmarks\\results\\main\\runs",
+  "save_raw_predictions": true,
+  "save_checkpoints": true,
+  "metadata": {}
+}

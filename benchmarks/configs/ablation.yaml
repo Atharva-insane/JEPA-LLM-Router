@@ -1,0 +1,40 @@
+suite: ablations
+experiment_name: representation_ablations
+hypothesis: >
+  Quantify marginal causal impact of EMA target updates, model conditioning, probabilistic prediction,
+  collapse regularizers (VICReg vs SIGReg vs None), pairwise ranking, and downstream calibration.
+worlds:
+  - balanced_general
+  - specialist_ecosystem
+n_queries: 320
+seeds: [0, 1, 2]
+split_strategy: group
+pretrain_epochs: 10
+stage2_steps: 200
+batch_size: 64
+methods:
+  - jepa
+  - jepa_no_ema
+  - jepa_no_cond
+  - jepa_no_prob
+  - jepa_no_vicreg
+  - jepa_sigreg
+  - jepa_no_ranking
+  - jepa_cosine
+  - jepa_no_calibration
+  - latent_regression
+  - supervised_same_arch
+jepa_config:
+  encoder:
+    model_repr_type: hybrid
+  jepa:
+    predictor_type: film
+    probabilistic_mode: ensemble
+    ensemble_size: 3
+  loss:
+    regularizer: vicreg
+    prediction_loss: mse
+reference_method: jepa
+correction_method: holm
+confirmatory: false
+output_dir: benchmarks/results/ablations

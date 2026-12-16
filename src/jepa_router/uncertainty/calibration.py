@@ -78,6 +78,111 @@ class SplitConformalCalibrator:
         return np.clip(y_pred - self.q_hat_lcb_ * sig, 0.0, 1.0).astype(np.float32)
 
 
+class WeightedSplitConformalCalibrator:
+    """Covariate-reweighted split conformal predictor (Tibshirani et al., NeurIPS 2019).
+
+    Estimates density-ratio importance weights w(x) = dP_target(x) / dP_cal(x) strictly from
+    unlabelled covariate representations (never using target quality labels) to maintain coverage
+    under covariate shift.
+    """
+
+    def __init__(self, alpha: float = 0.10, min_scale: float = 0.02, max_weight: float = 15.0) -> None:
+        if not (0.0 < alpha < 1.0):
+            raise ValueError("alpha must be in (0, 1).")
+        self.alpha = alpha
+        self.min_scale = min_scale
+        self.max_weight = max_weight
+        self.cal_scores_two_: np.ndarray | None = None
+        self.cal_feats_: np.ndarray | None = None
+        self.cal_size_: int = 0
+
+    def fit(
+        self,
+        y_true: np.ndarray,
+        y_pred: np.ndarray,
+        uncertainty_scale: np.ndarray,
+        cal_covariates: np.ndarray,
+        *,
+        split_name: str = "cal",
+    ) -> "WeightedSplitConformalCalibrator":
+        if split_name != "cal":
+            raise ValueError(
+                f"Leakage guard: WeightedSplitConformalCalibrator must fit on split_name='cal', got {split_name!r}."
+            )
+        y_t = np.asarray(y_true, dtype=np.float64)
+        y_p = np.asarray(y_pred, dtype=np.float64)
+        sig = np.maximum(np.asarray(uncertainty_scale, dtype=np.float64), self.min_scale)
+        cov = np.asarray(cal_covariates, dtype=np.float64)
+        # Repeat query covariates if y_true is 2D (N_q, M)
+        if y_t.ndim == 2 and cov.shape[0] == y_t.shape[0]:
+            cov = np.repeat(cov, y_t.shape[1], axis=0)
+        y_t_f = y_t.ravel()
+        y_p_f = y_p.ravel()
+        sig_f = sig.ravel()
+        valid = ~np.isnan(y_t_f)
+        self.cal_scores_two_ = np.abs(y_t_f[valid] - y_p_f[valid]) / sig_f[valid]
+        self.cal_feats_ = cov[valid]
+        self.cal_size_ = int(valid.sum())
+        if self.cal_size_ < 10:
+            raise ValueError(f"Need at least 10 labelled calibration samples, got {self.cal_size_}.")
+        return self
+
+    def _estimate_density_ratios(self, target_covariates: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Fit logistic discriminator P(target | x) using ONLY unlabelled covariates."""
+        assert self.cal_feats_ is not None
+        tgt = np.asarray(target_covariates, dtype=np.float64)
+        if np.allclose(self.cal_feats_.mean(axis=0), tgt.mean(axis=0), atol=1e-6) and np.allclose(
+            self.cal_feats_.std(axis=0), tgt.std(axis=0), atol=1e-6
+        ):
+            return np.ones(len(self.cal_feats_), dtype=np.float64), np.ones(len(tgt), dtype=np.float64)
+        x_dom = np.vstack([self.cal_feats_, tgt])
+        y_dom = np.concatenate([np.zeros(len(self.cal_feats_)), np.ones(len(tgt))])
+        clf = LogisticRegression(C=0.5, max_iter=300).fit(x_dom, y_dom)
+        p_cal = np.clip(clf.predict_proba(self.cal_feats_)[:, 1], 1e-3, 1.0 - 1e-3)
+        p_tgt = np.clip(clf.predict_proba(tgt)[:, 1], 1e-3, 1.0 - 1e-3)
+        ratio_prior = len(self.cal_feats_) / max(len(tgt), 1)
+        w_cal = np.clip(ratio_prior * (p_cal / (1.0 - p_cal)), 1.0 / self.max_weight, self.max_weight)
+        w_tgt = np.clip(ratio_prior * (p_tgt / (1.0 - p_tgt)), 1.0 / self.max_weight, self.max_weight)
+        return w_cal, w_tgt
+
+    def predict_bounds(
+        self,
+        y_pred: np.ndarray,
+        uncertainty_scale: np.ndarray,
+        target_covariates: np.ndarray,
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Return covariate-reweighted conformal (lcb, ucb) clipped to [0, 1]."""
+        if self.cal_scores_two_ is None or self.cal_feats_ is None:
+            raise RuntimeError("WeightedSplitConformalCalibrator must be fitted first.")
+        y_p = np.asarray(y_pred, dtype=np.float64)
+        sig = np.maximum(np.asarray(uncertainty_scale, dtype=np.float64), self.min_scale)
+        tgt = np.asarray(target_covariates, dtype=np.float64)
+        if y_p.ndim == 2 and tgt.shape[0] == y_p.shape[0]:
+            tgt_expanded = np.repeat(tgt, y_p.shape[1], axis=0)
+        else:
+            tgt_expanded = tgt
+
+        w_cal, w_tgt = self._estimate_density_ratios(tgt_expanded)
+        order = np.argsort(self.cal_scores_two_)
+        scores_sorted = self.cal_scores_two_[order]
+        w_sorted = w_cal[order]
+        cum_w = np.cumsum(w_sorted)
+        sum_w_cal = float(w_sorted.sum())
+
+        q_vals = np.empty(len(tgt_expanded), dtype=np.float64)
+        max_score = float(scores_sorted[-1])
+        for i, wt in enumerate(w_tgt):
+            threshold = (1.0 - self.alpha) * (sum_w_cal + float(wt))
+            pos = int(np.searchsorted(cum_w, threshold, side="left"))
+            q_vals[i] = float(scores_sorted[pos]) if pos < len(scores_sorted) else max_score
+
+        q_mat = q_vals.reshape(y_p.shape)
+        half = q_mat * sig
+        lcb = np.clip(y_p - half, 0.0, 1.0).astype(np.float32)
+        ucb = np.clip(y_p + half, 0.0, 1.0).astype(np.float32)
+        return lcb, ucb
+
+
 class FailureRiskCalibrator:
     """Calibrates P(routing failure | aleatoric, epistemic, OOD, pred) on held-out calibration data."""
 

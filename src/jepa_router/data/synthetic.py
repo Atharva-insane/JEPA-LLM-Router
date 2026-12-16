@@ -350,7 +350,7 @@ class SyntheticWorldGenerator:
                             "world_id": self.spec.world_id,
                             "regime": regime,
                             "response_mode": mode_name,
-                            "latent_quality": quality_val,
+                            **({"latent_quality": quality_val} if quality_out is not None else {}),
                         },
                     )
                 )

@@ -3,6 +3,7 @@
 from jepa_router.uncertainty.calibration import (
     FailureRiskCalibrator,
     SplitConformalCalibrator,
+    WeightedSplitConformalCalibrator,
     brier_score,
     conformal_coverage_and_width,
     expected_calibration_error,
@@ -21,6 +22,7 @@ __all__ = [
     "FailureRiskCalibrator",
     "MahalanobisOODDetector",
     "SplitConformalCalibrator",
+    "WeightedSplitConformalCalibrator",
     "UncertaintyBundle",
     "UncertaintyDecomposer",
     "brier_score",

@@ -24,3 +24,8 @@ Thumbs.db
 *.pth
 *.safetensors
 *.ckpt
+*.pkl
+
+# External benchmark clones & downloaded datasets
+third_party/
+benchmarks/llmrouterbench_data/

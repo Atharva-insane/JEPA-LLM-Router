@@ -1,0 +1,25 @@
+suite: calibration
+experiment_name: uncertainty_calibration
+hypothesis: >
+  Compare deterministic, Gaussian, and Ensemble JEPA uncertainty calibration, conformal coverage,
+  failure detection, OOD separation, and whether risk-aware LCB utility improves routing outcomes.
+worlds:
+  - balanced_general
+  - specialist_ecosystem
+n_queries: 320
+seeds: [0, 1, 2]
+pretrain_epochs: 10
+stage2_steps: 200
+batch_size: 64
+variants:
+  - jepa_det
+  - jepa_gaussian
+  - jepa_ensemble
+eval_regimes:
+  - iid
+  - task_shift
+  - ood_shift
+conformal_alpha: 0.10
+failure_threshold: 0.15
+risk_weights: [0.0, 0.25, 0.75, 1.5]
+output_dir: benchmarks/results/calibration

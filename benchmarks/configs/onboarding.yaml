@@ -1,0 +1,23 @@
+suite: onboarding
+experiment_name: model_onboarding
+hypothesis: >
+  Compare zero-shot, unsupervised, and few-shot onboarding strategies across unseen LLM families
+  at varying sample budgets (k = 0, 5, 15, 30, 60).
+worlds:
+  - balanced_general
+  - specialist_ecosystem
+n_queries: 320
+seeds: [0, 1, 2]
+pretrain_epochs: 10
+stage2_steps: 200
+onboarding_steps: 100
+sample_budgets: [5, 15, 30, 60]
+strategies:
+  - {mode: zero_shot, adapter_type: embedding, label: zero_shot}
+  - {mode: unsupervised, adapter_type: embedding, label: unsup_emb}
+  - {mode: unsupervised, adapter_type: film, label: unsup_film}
+  - {mode: few_shot, adapter_type: embedding, label: fewshot_emb}
+  - {mode: few_shot, adapter_type: film, label: fewshot_film}
+  - {mode: few_shot, adapter_type: lora, label: fewshot_lora}
+  - {mode: few_shot, adapter_type: supervised, label: fewshot_supervised}
+output_dir: benchmarks/results/onboarding

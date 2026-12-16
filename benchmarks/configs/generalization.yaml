@@ -1,0 +1,48 @@
+suite: generalization
+experiment_name: generalization_and_shift
+hypothesis: >
+  Compare IID vs temporal, task-category, difficulty, version, OOD-category, and cost-regime shifts.
+worlds:
+  - balanced_general
+  - specialist_ecosystem
+n_queries: 320
+eval_n_queries: 180
+seeds: [0, 1, 2]
+pretrain_epochs: 10
+stage2_steps: 200
+batch_size: 64
+conditions:
+  - name: iid
+    split_strategy: group
+    eval_regime: iid
+  - name: temporal_split
+    split_strategy: temporal
+    eval_regime: iid
+  - name: task_shift
+    split_strategy: group
+    eval_regime: task_shift
+  - name: difficulty_shift
+    split_strategy: group
+    eval_regime: difficulty_shift
+  - name: version_shift
+    split_strategy: group
+    eval_regime: version_shift
+  - name: ood_shift
+    split_strategy: group
+    eval_regime: ood_shift
+methods:
+  - jepa
+  - frozen_ridge
+  - supervised_transformer
+  - supervised_same_arch
+  - latent_regression
+  - strongest
+  - cheapest
+jepa_config:
+  jepa:
+    predictor_type: film
+    probabilistic_mode: gaussian
+reference_method: jepa
+correction_method: holm
+confirmatory: true
+output_dir: benchmarks/results/generalization

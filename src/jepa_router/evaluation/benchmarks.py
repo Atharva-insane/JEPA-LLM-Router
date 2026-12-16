@@ -20,16 +20,7 @@ from jepa_router.models.trainer import train_jepa_stage1, train_jepa_stage2
 
 def matrix_meta_for_dataset(dataset: RoutingDataset, qids: np.ndarray) -> np.ndarray | None:
     """Extract query-aligned pre-invocation feature matrix if present."""
-    if not dataset.records or "pre_invocation_features" not in dataset.records[0].metadata:
-        return None
-    by_q = {
-        r.query_id: r.metadata["pre_invocation_features"]
-        for r in dataset.records
-        if "pre_invocation_features" in r.metadata
-    }
-    if len(by_q) != len(qids):
-        return None
-    return np.stack([by_q[str(q)] for q in qids], axis=0).astype(np.float32)
+    return dataset.query_meta_matrix(qids)
 
 
 def train_jepa_router(

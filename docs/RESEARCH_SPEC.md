@@ -1,6 +1,6 @@
 # JEPA-LLM-Router: Research Specification
 
-**Status:** Milestone 1 (Specification & Architecture)  
+**Status:** Complete Evolution (Phases 1–10: Modular JEPA Framework, Statistical Benchmarking, Automated Reporting & Inference API)  
 **Legacy Reference:** [`legacy/`](../legacy/) (original JAX prototype preserved verbatim)
 
 ---
@@ -133,13 +133,6 @@ Given predicted quality $\hat{y}_m(q)$, lower confidence bound $\hat{y}^{\text{L
 
 ---
 
-## 5. Milestone Roadmap
+## 5. Evolution & Implementation Status
 
-1. **Milestone 1 (Current):** Research specification, legacy audit & preservation, modular package skeleton, config/reproducibility/checkpointing, legacy data-leakage audit.
-2. **Milestone 2:** Data pipeline — rich multi-world synthetic generator (no quality-in-response leakage!), real dataset ingestion (RouterBench/JSONL/Parquet), group-aware & temporal splits, train-only preprocessing.
-3. **Milestone 3:** PyTorch JEPA architecture — Hugging Face semantic encoder (`BAAI/bge-base-en-v1.5`), context/EMA target encoders, Concat/FiLM/Transformer predictors, model representations, VICReg/SIGReg/MSE/Cosine/probabilistic losses, collapse & probe diagnostics, Stage-1 ablations.
-4. **Milestone 4:** Quality ranking heads, uncertainty decomposition (aleatoric/epistemic/OOD), conformal & failure calibration.
-5. **Milestone 5:** Unseen-model onboarding (zero-shot metadata, unsupervised $(q, r)$, few-shot supervised) comparing embedding, projection, FiLM, LoRA, and supervised baselines.
-6. **Milestone 6:** Full benchmark & ablation suite (12+ baselines, multi-seed, independent worlds, IID/label-efficiency/onboarding/shifts/OOD/Pareto, bootstrap CIs & paired tests).
-7. **Milestone 7:** Production-grade routing engine (constraints, cascades, abstention, real pricing/rate-limits) and FastAPI inference API + client.
-8. **Milestone 8:** Final research report (`docs/RESULTS.md`, updated `README.md`), reproducible benchmark scripts, and honest synthesis of Hypotheses H1–H4.
+All eight research milestones (M1–M8) and architectural evolution phases (unified `JEPABackbone`, separated `training/`, `decision/`, `registry/`, `inference/`, YAML-driven `experiments/` & `benchmarks/`, Holm-corrected statistical tests, 12-step smoke verification, and automated report/plot generation) are implemented and test-verified. See [ARCHITECTURE.md](ARCHITECTURE.md), [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md), [EXPERIMENTAL_DECISIONS.md](EXPERIMENTAL_DECISIONS.md), and [FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md) for full details.

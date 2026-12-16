@@ -2,17 +2,18 @@
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal, Mapping
 
 import numpy as np
 import torch
 import torch.nn as nn
 
-from jepa_router.data.schemas import ModelRegistry, RoutingDataset
 from jepa_router.encoders.context import ContextEncoder
 from jepa_router.encoders.model_repr import ModelRepresentationEncoder
 from jepa_router.encoders.target import TargetEncoder
 from jepa_router.models.probabilistic import ProbabilisticPrediction, build_probabilistic_predictor
+from jepa_router.registry.model_registry import ModelRegistry
+from jepa_router.data.schemas import RoutingDataset
 
 
 class JEPABackbone(nn.Module):
@@ -38,6 +39,7 @@ class JEPABackbone(nn.Module):
         transformer_heads: int = 4,
         transformer_layers: int = 2,
         target_mode: Literal["query_plus_response", "response_only"] = "query_plus_response",
+        disable_model_conditioning: bool = False,
     ) -> None:
         super().__init__()
         self.num_models = num_models
@@ -46,6 +48,7 @@ class JEPABackbone(nn.Module):
         self.latent_dim = latent_dim
         self.model_emb_dim = model_emb_dim
         self.probabilistic_mode = probabilistic_mode
+        self.disable_model_conditioning = disable_model_conditioning
 
         self.context_encoder = ContextEncoder(
             query_dim=query_dim,
@@ -108,11 +111,49 @@ class JEPABackbone(nn.Module):
 
     def encode_context(
         self,
-        query_emb: torch.Tensor,
+        query: torch.Tensor,
         query_meta: torch.Tensor | None = None,
     ) -> torch.Tensor:
         """Encode strictly pre-invocation query features."""
-        return self.context_encoder(query_emb, query_meta=query_meta)
+        return self.context_encoder(query, query_meta=query_meta)
+
+    @torch.no_grad()
+    def encode_target(
+        self,
+        query: torch.Tensor,
+        response: torch.Tensor,
+        query_meta: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        """Encode post-invocation (query, response) into stop-gradient EMA target latent."""
+        return self.target_encoder(response, query_emb=query, query_meta=query_meta)
+
+    def encode_model(self, model_idx: torch.Tensor) -> torch.Tensor:
+        """Look up or encode candidate model conditioning representation."""
+        em = self.model_encoder(model_idx)
+        if self.disable_model_conditioning:
+            return torch.zeros_like(em)
+        return em
+
+    def predict(
+        self,
+        context: torch.Tensor,
+        model_repr: torch.Tensor,
+    ) -> ProbabilisticPrediction:
+        """Predict response latent distribution from context latent s_x and model vector e_m."""
+        return self.predictor(context, model_repr)
+
+    def forward(self, batch: Mapping[str, torch.Tensor]) -> dict[str, Any]:
+        """Unified backbone forward pass for a batch dict with query, model_idx, and optional response."""
+        q = batch["query_emb"]
+        m_idx = batch["model_idx"]
+        q_meta = batch.get("query_meta")
+        sx = self.encode_context(q, query_meta=q_meta)
+        em = self.encode_model(m_idx)
+        pred = self.predict(sx, em)
+        out: dict[str, Any] = {"sx": sx, "em": em, "pred": pred}
+        if "response_emb" in batch and batch["response_emb"] is not None:
+            out["sy"] = self.encode_target(q, batch["response_emb"], query_meta=q_meta)
+        return out
 
     def predict_latent(
         self,
@@ -122,8 +163,8 @@ class JEPABackbone(nn.Module):
     ) -> tuple[torch.Tensor, ProbabilisticPrediction]:
         """Predict response representation s_y_hat from pre-invocation query + model."""
         sx = self.encode_context(query_emb, query_meta=query_meta)
-        em = self.model_encoder(model_idx)
-        pred = self.predictor(sx, em)
+        em = self.encode_model(model_idx)
+        pred = self.predict(sx, em)
         return sx, pred
 
     def forward_pretrain(
@@ -135,8 +176,7 @@ class JEPABackbone(nn.Module):
     ) -> tuple[torch.Tensor, ProbabilisticPrediction, torch.Tensor]:
         """Compute online prediction (sx, pred) and stop-gradient EMA target sy."""
         sx, pred = self.predict_latent(query_emb, model_idx, query_meta=query_meta)
-        with torch.no_grad():
-            sy = self.target_encoder(response_emb, query_emb=query_emb, query_meta=query_meta)
+        sy = self.encode_target(query_emb, response_emb, query_meta=query_meta)
         return sx, pred, sy
 
     @torch.no_grad()

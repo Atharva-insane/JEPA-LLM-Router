@@ -1,0 +1,88 @@
+{
+  "suite": "generalization",
+  "config": {
+    "suite": "generalization",
+    "experiment_name": "generalization_and_shift",
+    "hypothesis": "Compare IID vs temporal, task-category, difficulty, version, OOD-category, and cost-regime shifts.\n",
+    "worlds": [
+      "balanced_general",
+      "specialist_ecosystem"
+    ],
+    "n_queries": 320,
+    "eval_n_queries": 180,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "pretrain_epochs": 10,
+    "stage2_steps": 200,
+    "batch_size": 64,
+    "conditions": [
+      {
+        "name": "iid",
+        "split_strategy": "group",
+        "eval_regime": "iid"
+      },
+      {
+        "name": "temporal_split",
+        "split_strategy": "temporal",
+        "eval_regime": "iid"
+      },
+      {
+        "name": "task_shift",
+        "split_strategy": "group",
+        "eval_regime": "task_shift"
+      },
+      {
+        "name": "difficulty_shift",
+        "split_strategy": "group",
+        "eval_regime": "difficulty_shift"
+      },
+      {
+        "name": "version_shift",
+        "split_strategy": "group",
+        "eval_regime": "version_shift"
+      },
+      {
+        "name": "ood_shift",
+        "split_strategy": "group",
+        "eval_regime": "ood_shift"
+      }
+    ],
+    "methods": [
+      "jepa",
+      "frozen_ridge",
+      "supervised_transformer",
+      "supervised_same_arch",
+      "latent_regression",
+      "strongest",
+      "cheapest"
+    ],
+    "jepa_config": {
+      "jepa": {
+        "predictor_type": "film",
+        "probabilistic_mode": "gaussian"
+      }
+    },
+    "reference_method": "jepa",
+    "correction_method": "holm",
+    "confirmatory": true,
+    "output_dir": "benchmarks/results/generalization"
+  },
+  "git_revision": "4b72287",
+  "condition_reports": {
+    "balanced_general__temporal_split": "C:\\Users\\hp\\Desktop\\JEPA\\benchmarks\\results\\generalization\\runs\\balanced_general__temporal_split\\experiment_report.json",
+    "balanced_general__iid": "C:\\Users\\hp\\Desktop\\JEPA\\benchmarks\\results\\generalization\\runs\\balanced_general__iid\\experiment_report.json",
+    "balanced_general__task_shift": "C:\\Users\\hp\\Desktop\\JEPA\\benchmarks\\results\\generalization\\runs\\balanced_general__task_shift\\experiment_report.json",
+    "balanced_general__difficulty_shift": "C:\\Users\\hp\\Desktop\\JEPA\\benchmarks\\results\\generalization\\runs\\balanced_general__difficulty_shift\\experiment_report.json",
+    "balanced_general__version_shift": "C:\\Users\\hp\\Desktop\\JEPA\\benchmarks\\results\\generalization\\runs\\balanced_general__version_shift\\experiment_report.json",
+    "balanced_general__ood_shift": "C:\\Users\\hp\\Desktop\\JEPA\\benchmarks\\results\\generalization\\runs\\balanced_general__ood_shift\\experiment_report.json",
+    "specialist_ecosystem__temporal_split": "C:\\Users\\hp\\Desktop\\JEPA\\benchmarks\\results\\generalization\\runs\\specialist_ecosystem__temporal_split\\experiment_report.json",
+    "specialist_ecosystem__iid": "C:\\Users\\hp\\Desktop\\JEPA\\benchmarks\\results\\generalization\\runs\\specialist_ecosystem__iid\\experiment_report.json",
+    "specialist_ecosystem__task_shift": "C:\\Users\\hp\\Desktop\\JEPA\\benchmarks\\results\\generalization\\runs\\specialist_ecosystem__task_shift\\experiment_report.json",
+    "specialist_ecosystem__difficulty_shift": "C:\\Users\\hp\\Desktop\\JEPA\\benchmarks\\results\\generalization\\runs\\specialist_ecosystem__difficulty_shift\\experiment_report.json",
+    "specialist_ecosystem__version_shift": "C:\\Users\\hp\\Desktop\\JEPA\\benchmarks\\results\\generalization\\runs\\specialist_ecosystem__version_shift\\experiment_report.json",
+    "specialist_ecosystem__ood_shift": "C:\\Users\\hp\\Desktop\\JEPA\\benchmarks\\results\\generalization\\runs\\specialist_ecosystem__ood_shift\\experiment_report.json"
+  }
+}

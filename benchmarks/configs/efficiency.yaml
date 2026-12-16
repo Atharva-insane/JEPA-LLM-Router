@@ -1,0 +1,22 @@
+suite: efficiency
+experiment_name: computational_efficiency
+hypothesis: >
+  Profile training duration, router-only inference latency, throughput, memory overhead,
+  parameter count, and serialized checkpoint size relative to LLM end-to-end latency.
+dataset_world: balanced_general
+n_queries: 300
+seeds: [0, 1]
+pretrain_epochs: 8
+stage2_steps: 180
+batch_size: 64
+methods:
+  - jepa_det
+  - jepa_gaussian
+  - jepa_ensemble
+  - supervised_transformer
+  - supervised_mlp
+  - frozen_ridge
+  - xgboost
+  - cheapest
+n_inference_repeats: 5
+output_dir: benchmarks/results/efficiency

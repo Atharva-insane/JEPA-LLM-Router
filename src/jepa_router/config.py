@@ -67,6 +67,7 @@ class JEPAConfig:
     dropout: float = 0.1
     transformer_heads: int = 4
     transformer_layers: int = 2
+    disable_model_conditioning: bool = False
 
     def validate(self) -> None:
         if self.num_mixture_components < 1:
