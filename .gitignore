@@ -29,3 +29,4 @@ Thumbs.db
 # External benchmark clones & downloaded datasets
 third_party/
 benchmarks/llmrouterbench_data/
+benchmarks/routerbench_data/
